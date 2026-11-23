@@ -2,11 +2,13 @@
 #include <vector>
 
 struct Neural {
-	bool print;
-	std::vector<Neural> previewNeural;
-	std::vector<Neural> nextNeural;
+    double value = 0.0;
+    double bias = 0.0;
+    double sum;
+    std::vector<double> weights;
+    std::vector<Neural*> nextNeural;
 };
 
 struct Layer {
-	std::vector<Neural> neurals;
+    std::vector<Neural> neurals;
 };

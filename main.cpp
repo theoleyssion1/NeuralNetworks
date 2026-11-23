@@ -4,34 +4,86 @@
 static int png_Size = 32 * 32;
 static int nbrHiddenLayer = 3;
 static int nbrNeuralOnhiddenLayer = 20;
+static int nbrOutPutNeural = 10;
 
-
-int main()
+void initLayer(Layer &input, Layer &output, std::vector<Layer> &total)
 {
+    for (std::size_t i = 0; i < total.size(); ++i) {
+        total[i].neurals.resize(nbrNeuralOnhiddenLayer);
+    }
 
-    Layer inputlayer;
-    Layer outputlayer;
-    inputlayer.neurals.resize(png_Size);
-    outputlayer.neurals.resize(10);
+    if (!total.empty()) {
+        for (std::size_t i = 0; i < input.neurals.size(); ++i) {
+            for (std::size_t j = 0; j < total[0].neurals.size(); ++j) {
+                input.neurals[i].nextNeural.push_back(&total[0].neurals[j]);
+                input.neurals[i].weights.push_back(0.0);
+            }
+        }
 
-    std::vector<Layer> TotalHiddenLayer;
-    TotalHiddenLayer.resize(nbrHiddenLayer);
-    for (int i = 0; i > TotalHiddenLayer.size(); i++) {
-        TotalHiddenLayer[i].neurals.resize(nbrNeuralOnhiddenLayer);
+        for (std::size_t i = 0; i + 1 < total.size(); ++i) {
+            for (std::size_t j = 0; j < total[i].neurals.size(); ++j) {
+                for (std::size_t k = 0; k < total[i + 1].neurals.size(); ++k) {
+                    total[i].neurals[j].nextNeural.push_back(&total[i + 1].neurals[k]);
+                    total[i].neurals[j].weights.push_back(0.0);
+                }
+            }
+        }
+
+        Layer& lastHidden = total.back();
+        for (std::size_t i = 0; i < lastHidden.neurals.size(); ++i) {
+            for (std::size_t j = 0; j < output.neurals.size(); ++j) {
+                lastHidden.neurals[i].nextNeural.push_back(&output.neurals[j]);
+                lastHidden.neurals[i].weights.push_back(0.0);
+            }
+        }
     }
-    for (int i = 0; i > inputlayer.neurals.size(); i++) {
-        inputlayer.neurals[i].nextNeural = TotalHiddenLayer[0].neurals;
+}
+
+double resetSum(Layer& layer)
+{
+    for (Neural& n : layer.neurals) {
+        n.sum = 0;
     }
-    for (int i = 0; i > outputlayer.neurals.size(); i++) {
-        outputlayer.neurals[i].previewNeural = TotalHiddenLayer[TotalHiddenLayer.size()].neurals;
+}
+
+double sigmoide(double x)
+{
+    if (x >= 0) {
+        double z = std::exp(-x);
+        return 1 / (1 + z);
     }
-    for (int i = 0; i > TotalHiddenLayer.size(); i++) {
-        for (int j = 0; j > TotalHiddenLayer.size(); j++) {
-            TotalHiddenLayer[i].neurals[j].nextNeural = TotalHiddenLayer[0].neurals;
+    else {
+        double z = std::exp(x);
+        return z / (1 + z);
+    }
+}
+
+void propagate_layer(Layer& current, Layer& next)
+{
+    resetSum(next);
+
+    for (const Neural& n : current.neurals) {
+        for (int i = 0; i < n.nextNeural.size(); ++i) {
+            n.nextNeural[i]->sum += n.value * n.weights[i];
         }
     }
 
+    for (Neural& target : next.neurals) {
+        target.value = sigmoide(target.sum + target.bias);
+    }
+}
 
+int main()
+{
+    Layer inputlayer;
+    Layer outputlayer;
+    inputlayer.neurals.resize(png_Size);
+    outputlayer.neurals.resize(nbrOutPutNeural);
 
-    std::cout << "Hello World!\n";
+    std::vector<Layer> TotalHiddenLayer(nbrHiddenLayer);
+
+    initLayer(inputlayer, outputlayer, TotalHiddenLayer);
+
+    std::cout << "hello world !\n";
+    return 0;
 }
