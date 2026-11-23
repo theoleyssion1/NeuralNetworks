@@ -4,7 +4,9 @@
 struct Neural {
     double value = 0.0;
     double bias = 0.0;
-    double sum;
+    double sum = 0.0;
+    double gradWI = 0.0;
+    double cost = 0.0;
     std::vector<double> weights;
     std::vector<Neural*> nextNeural;
 };
