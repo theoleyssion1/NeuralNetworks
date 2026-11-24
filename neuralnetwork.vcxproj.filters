@@ -31,7 +31,34 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\Downloads\four.jpg">
+    <Image Include="zero.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="eight.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="five.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="four.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="nine.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="one.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="seven.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="six.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="three.png">
+      <Filter>Fichiers de ressources</Filter>
+    </Image>
+    <Image Include="two.png">
       <Filter>Fichiers de ressources</Filter>
     </Image>
   </ItemGroup>

@@ -19,3 +19,8 @@ struct Image {
     std::vector<double> targets;
     Layer input;
 };
+
+struct Sample {
+    std::string path;
+    int label;
+};

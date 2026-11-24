@@ -1,0 +1,11 @@
+﻿  main.cpp
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(104,31): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(119,23): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(130,23): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(138,23): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(141,27): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(158,23): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(160,27): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(168,23): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(274,23): warning C4018: « < » : incompatibilité signé/non signé
+  neuralnetwork.vcxproj -> C:\Users\theol\Documents\GitHub\NeuralNetworks\Debug\neuralnetwork.exe

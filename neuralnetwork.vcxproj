@@ -147,7 +147,16 @@
     <ClInclude Include="stb_image.h" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="..\..\..\Downloads\four.jpg" />
+    <Image Include="eight.png" />
+    <Image Include="five.png" />
+    <Image Include="four.png" />
+    <Image Include="nine.png" />
+    <Image Include="one.png" />
+    <Image Include="seven.png" />
+    <Image Include="six.png" />
+    <Image Include="three.png" />
+    <Image Include="two.png" />
+    <Image Include="zero.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -9,13 +9,14 @@
 
 static int png_Size = 32 * 32;
 static int nbrHiddenLayer = 3;
-static int nbrNeuralOnhiddenLayer = 20;
+static int nbrNeuralOnhiddenLayer = 30;
 static int nbrOutPutNeural = 10;
-static double LearningRate = 0.2;
+static double LearningRate = 0.1;
+static int nbr_image = 10;
 
 void initLayer(Layer& input, Layer& output, std::vector<Layer>& total)
 {
-    std::mt19937 rng(42);
+    std::mt19937 rng(1);
     std::uniform_real_distribution<double> dist(-0.5, 0.5);
 
     for (std::size_t i = 0; i < total.size(); ++i) {
@@ -147,7 +148,7 @@ void ComputeNeuralHiddenGradWI(Layer& hidden)
 void processPropagateGradWI(Layer& output, std::vector<Layer>& hidden, std::vector<double> targets)
 {
     ComputeNeuralOutputGradWI(output, targets);
-    for (int i = hidden.size() - 1; i > 0; i--) {
+    for (int i = hidden.size() - 1; i > -1; i--) {
         ComputeNeuralHiddenGradWI(hidden[i]);
     }
 }
@@ -175,51 +176,123 @@ void ReadImage(Image& img, std::string& path)
 {
     if (path.empty())
         return;
-    int can = 3;
+    int can = 1;
     int width;
     int height;
-    unsigned char* data = stbi_load(path.c_str(), &width, &height, &can, 3);
+    unsigned char* data = stbi_load(path.c_str(), &width, &height, &can, 1);
     if (!data) {
-        std::cerr << "Erreur de chargement de l'image\n";
+        std::cerr << "Erreur de chargement de l'image: " << path << std::endl;
         return;
     }
-    if (width != 32 || height != 32) {
-        std::cerr << "taille de l image pas bon:" << width << " : " << height << std::endl;
+    if (width != std::sqrt(png_Size) || height != std::sqrt(png_Size)) {
+        std::cerr << "taille de l image " << path << " pas bon : " << width << " : " << height << std::endl;
+        stbi_image_free(data);
+        exit(1);
+    }
+    if (img.input.neurals.size() != 1024) {
+        std::cerr << "taille de l image input:" << img.input.neurals.size() << std::endl;
+        stbi_image_free(data);
         exit(1);
     }
 
     for (int y = 0; y < 32; y++) {
         for (int x = 0; x < 32; x++) {
             Neural& n = img.input.neurals[y * width + x];
-            //n.value = std::atof(<char*>(data[y]));
+            n.value = data[y * width + x] / 255.0;
         }
     }
+    stbi_image_free(data);
 }
+
+void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenLayer, std::vector<Sample> data, int ages)
+{
+    if (data.empty()) {
+        return;
+    }
+
+    std::random_device rd;
+    std::mt19937 rng(rd());
+
+    for (int age = 0; age < ages; ++age) {
+        int correct = 0;
+        std::shuffle(data.begin(), data.end(), rng);
+        for (const Sample& sample : data) {
+            std::string path = sample.path;
+            ReadImage(img, path);
+
+            img.targets = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+            if (sample.label >= 0 && static_cast<size_t>(sample.label) < img.targets.size()) {
+                img.targets[sample.label] = 1.0;
+            }
+
+            processPropagateLayer(img.input, outputlayer, TotalHiddenLayer);
+
+            int predicted = 0;
+            for (size_t i = 1; i < outputlayer.neurals.size(); ++i) {
+                if (outputlayer.neurals[i].value > outputlayer.neurals[predicted].value) {
+                    predicted = static_cast<int>(i);
+                }
+            }
+            if (predicted == sample.label) {
+                ++correct;
+            }
+
+            processPropagateGradWI(outputlayer, TotalHiddenLayer, img.targets);
+
+            for (int i = static_cast<int>(TotalHiddenLayer.size()) - 1; i >= 0; --i) {
+                UpdateWeight(TotalHiddenLayer[i]);
+            }
+            UpdateWeight(img.input);
+
+            for (int i = static_cast<int>(TotalHiddenLayer.size()) - 1; i >= 0; --i) {
+                UpdateBias(TotalHiddenLayer[i]);
+            }
+            UpdateBias(outputlayer);
+        }
+        std::cout << "année " << (age + 1) << "/" << ages  << " - Notes : " << correct << "/" << data.size() << std::endl;
+
+        std::cout << "output: " << outputlayer.neurals[0].value << ", " << outputlayer.neurals[1].value << ", " << outputlayer.neurals[2].value << ", " <<
+            outputlayer.neurals[3].value << ", " << outputlayer.neurals[4].value << ", " << outputlayer.neurals[5].value << ", " <<
+            outputlayer.neurals[6].value << ", " << outputlayer.neurals[7].value << ", " << outputlayer.neurals[8].value << ", " <<
+            outputlayer.neurals[9].value << ", " << std::endl;
+        std::cout << "target: " << img.targets[0] << ", " << img.targets[1] << ", " << img.targets[2] << ", " <<
+            img.targets[3] << ", " << img.targets[4] << ", " << img.targets[5] << ", " <<
+            img.targets[6] << ", " << img.targets[7] << ", " << img.targets[8] << ", " <<
+            img.targets[9] << std::endl << std::endl;
+    }
+}
+
+
 
 int main()
 {
     Image img;
     Layer outputlayer;
-    std::vector<double> targets;
+    std::vector<std::string> path = { "nbr/zero.png", "nbr/one.png", "nbr/two.png", "nbr/three.png", "nbr/four.png", "nbr/five.png", "nbr/six.png", "nbr/seven.png", "nbr/eight.png", "nbr/nine.png" };
+    std::vector<Sample> data;
+    data.resize(nbr_image);
+    for (int i = 0; i < data.size(); i++) {
+        data[i].label = i;
+        if (path[i].empty()) {
+            std::cerr << "err path exist pas" << i << std::endl;
+            exit(1);
+        }
+        data[i].path = path[i];
+    }
+
+    int ages = 550;
     img.input.neurals.resize(png_Size);
     outputlayer.neurals.resize(nbrOutPutNeural);
-    targets.resize(nbrOutPutNeural);
-    targets = { 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+
+    img.targets.resize(nbrOutPutNeural);
+    img.targets = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+
     std::vector<Layer> TotalHiddenLayer(nbrHiddenLayer);
 
     initLayer(img.input, outputlayer, TotalHiddenLayer);
 
-    processPropagateLayer(img.input, outputlayer, TotalHiddenLayer);
-    processPropagateGradWI(outputlayer, TotalHiddenLayer, targets);
-    for (int i = TotalHiddenLayer.size() - 1; i + 1> 0; i--) {
-        UpdateWeight(TotalHiddenLayer[i]);
-    }
-    UpdateWeight(img.input);
-    for (int i = TotalHiddenLayer.size() - 1; i + 1> 0; i--) {
-        UpdateBias(TotalHiddenLayer[i]);
-    }
-    UpdateBias(outputlayer);
+    Simulation(img, outputlayer, TotalHiddenLayer, data, ages);
 
-    std::cout << "hello world !\n";
+    
     return 0;
 }
