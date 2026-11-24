@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "neuralnetwork\\Debug\\stb_image.obj",
+            "outputs": [
+                "neuralnetwork\\Debug\\stb_image.h.obj.dt.module.json",
+                "neuralnetwork\\Debug\\stb_image.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

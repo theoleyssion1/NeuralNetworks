@@ -2,17 +2,26 @@
 #include <cmath>
 #include <random>
 #include <vector>
+#include <iomanip>
 
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 #include "neural.h"
 
-static int png_Size = 32 * 32;
-static int nbrHiddenLayer = 3;
+static int png_Size = 16 * 16;
+static int nbrHiddenLayer = 1;
 static int nbrNeuralOnhiddenLayer = 30;
-static int nbrOutPutNeural = 10;
+static int nbrOutPutNeural = 20;
 static double LearningRate = 0.1;
-static int nbr_image = 10;
+static int nbr_image = 20;
+static int ages = 250;
+static std::vector<std::string> paths = { "minecraft/axolotl_bucket.png", "minecraft/bamboo.png", "minecraft/bookshelf.png", "minecraft/cactus_side.png",
+                                        "minecraft/carved_pumpkin.png", "minecraft/coal_ore.png", "minecraft/cobblestone.png", "minecraft/cobweb.png",
+                                        "minecraft/diamond.png", "minecraft/dirt.png", "minecraft/furnace_front.png", "minecraft/glass.png",
+                                        "minecraft/gold_ore.png", "minecraft/grass_block_side.png", "minecraft/iron_ingot.png", "minecraft/iron_ore.png",
+                                        "minecraft/netherrack.png", "minecraft/oak_log.png", "minecraft/tnt_side.png", "minecraft/trident.png" };
+
+
 
 void initLayer(Layer& input, Layer& output, std::vector<Layer>& total)
 {
@@ -189,14 +198,14 @@ void ReadImage(Image& img, std::string& path)
         stbi_image_free(data);
         exit(1);
     }
-    if (img.input.neurals.size() != 1024) {
+    if (img.input.neurals.size() != png_Size) {
         std::cerr << "taille de l image input:" << img.input.neurals.size() << std::endl;
         stbi_image_free(data);
         exit(1);
     }
 
-    for (int y = 0; y < 32; y++) {
-        for (int x = 0; x < 32; x++) {
+    for (int y = 0; y < std::sqrt(png_Size); y++) {
+        for (int x = 0; x < std::sqrt(png_Size); x++) {
             Neural& n = img.input.neurals[y * width + x];
             n.value = data[y * width + x] / 255.0;
         }
@@ -219,8 +228,9 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
         for (const Sample& sample : data) {
             std::string path = sample.path;
             ReadImage(img, path);
-
-            img.targets = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
+            for (int i = 0; i < nbr_image; i++) {
+                img.targets[i] = 0.0;
+            }
             if (sample.label >= 0 && static_cast<size_t>(sample.label) < img.targets.size()) {
                 img.targets[sample.label] = 1.0;
             }
@@ -248,17 +258,86 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
                 UpdateBias(TotalHiddenLayer[i]);
             }
             UpdateBias(outputlayer);
-        }
-        std::cout << "année " << (age + 1) << "/" << ages  << " - Notes : " << correct << "/" << data.size() << std::endl;
+            std::cout << "Annee " << (age + 1) << "/" << ages << " - Notes : " << correct << "/" << data.size() << std::endl;
+            std::cout << "output: ";
+            for (int i = 0; i < outputlayer.neurals.size() - 1; i++) {
+                std::cout << std::fixed << std::setprecision(4) << outputlayer.neurals[i].value << ", ";
+            }
+            std::cout << outputlayer.neurals.back().value << std::endl;
+            std::cout << "target: ";
+            for (int i = 0; i < outputlayer.neurals.size(); i++) {
+                if (img.targets[0] == 1.0 && i == 0) {
+                    std::cout << "axolotl_bucket.png, ";
+                }
+                else if (img.targets[1] == 1.0 && i == 1) {
+                    std::cout << "bamboo.png, ";
+                }
+                else if (img.targets[2] == 1.0 && i == 2) {
+                    std::cout << "bookshelf.png, ";
+                }
+                else if (img.targets[3] == 1.0 && i == 3) {
+                    std::cout << "cactus_side.png, ";
+                }
+                else if (img.targets[4] == 1.0 && i == 4) {
+                    std::cout << "carved_pumpkin.png, ";
+                }
+                else if (img.targets[5] == 1.0 && i == 5) {
+                    std::cout << "coal_ore.png, ";
+                }
+                else if (img.targets[6] == 1.0 && i == 6) {
+                    std::cout << "cobblestone.png, ";
+                }
+                else if (img.targets[7] == 1.0 && i == 7) {
+                    std::cout << "cobweb.png, ";
+                }
+                else if (img.targets[8] == 1.0 && i == 8) {
+                    std::cout << "diamond.png, ";
+                }
+                else if (img.targets[9] == 1.0 && i == 9) {
+                    std::cout << "dirt.png, ";
+                }
+                else if (img.targets[10] == 1.0 && i == 10) {
+                    std::cout << "furnace_front.png, ";
+                }
+                else if (img.targets[11] == 1.0 && i == 11) {
+                    std::cout << "glass.png, ";
+                }
+                else if (img.targets[12] == 1.0 && i == 12) {
+                    std::cout << "gold_ore.png, ";
+                }
+                else if (img.targets[13] == 1.0 && i == 13) {
+                    std::cout << "grass_block_side.png, ";
+                }
+                else if (img.targets[14] == 1.0 && i == 14) {
+                    std::cout << "iron_ingot.png, ";
+                }
+                else if (img.targets[15] == 1.0 && i == 15) {
+                    std::cout << "iron_ore.png, ";
+                }
+                else if (img.targets[16] == 1.0 && i == 16) {
+                    std::cout << "netherrack.png, ";
+                }
+                else if (img.targets[17] == 1.0 && i == 17) {
+                    std::cout << "oak_log.png, ";
+                }
+                else if (img.targets[18] == 1.0 && i == 18) {
+                    std::cout << "tnt_side.png, ";
+                }
+                else if (img.targets[19] == 1.0 && i == 19) {
+                    std::cout << "trident.png, ";
+                }
+                else {
+                    std::cout << std::fixed << std::setprecision(1) << img.targets[i] << ", ";
+                }
+            }
+            std::cout  << std::endl << std::endl;
 
-        std::cout << "output: " << outputlayer.neurals[0].value << ", " << outputlayer.neurals[1].value << ", " << outputlayer.neurals[2].value << ", " <<
-            outputlayer.neurals[3].value << ", " << outputlayer.neurals[4].value << ", " << outputlayer.neurals[5].value << ", " <<
-            outputlayer.neurals[6].value << ", " << outputlayer.neurals[7].value << ", " << outputlayer.neurals[8].value << ", " <<
-            outputlayer.neurals[9].value << ", " << std::endl;
-        std::cout << "target: " << img.targets[0] << ", " << img.targets[1] << ", " << img.targets[2] << ", " <<
-            img.targets[3] << ", " << img.targets[4] << ", " << img.targets[5] << ", " <<
-            img.targets[6] << ", " << img.targets[7] << ", " << img.targets[8] << ", " <<
-            img.targets[9] << std::endl << std::endl;
+
+        }
+        
+
+        
+        
     }
 }
 
@@ -268,25 +347,26 @@ int main()
 {
     Image img;
     Layer outputlayer;
-    std::vector<std::string> path = { "nbr/zero.png", "nbr/one.png", "nbr/two.png", "nbr/three.png", "nbr/four.png", "nbr/five.png", "nbr/six.png", "nbr/seven.png", "nbr/eight.png", "nbr/nine.png" };
+    
     std::vector<Sample> data;
     data.resize(nbr_image);
     for (int i = 0; i < data.size(); i++) {
         data[i].label = i;
-        if (path[i].empty()) {
+        if (paths[i].empty()) {
             std::cerr << "err path exist pas" << i << std::endl;
             exit(1);
         }
-        data[i].path = path[i];
+        data[i].path = paths[i];
     }
 
-    int ages = 550;
+    
     img.input.neurals.resize(png_Size);
     outputlayer.neurals.resize(nbrOutPutNeural);
 
     img.targets.resize(nbrOutPutNeural);
-    img.targets = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
-
+    for (int i = 0; i < nbr_image; i++) {
+        img.targets[i] = 0.0;
+    }
     std::vector<Layer> TotalHiddenLayer(nbrHiddenLayer);
 
     initLayer(img.input, outputlayer, TotalHiddenLayer);
