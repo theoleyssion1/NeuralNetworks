@@ -14,3 +14,8 @@ struct Neural {
 struct Layer {
     std::vector<Neural> neurals;
 };
+
+struct Image {
+    std::vector<double> targets;
+    Layer input;
+};
