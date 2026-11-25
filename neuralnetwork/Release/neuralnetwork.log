@@ -9,10 +9,10 @@ C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(169,27): warning C4018: 
 C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(177,23): warning C4018: « < » : incompatibilité signé/non signé
 C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(263,31): warning C4018: « < » : incompatibilité signé/non signé
 C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(268,31): warning C4018: « < » : incompatibilité signé/non signé
-C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(353,23): warning C4018: « < » : incompatibilité signé/non signé
+C:\Users\theol\Documents\GitHub\NeuralNetworks\main.cpp(287,23): warning C4018: « < » : incompatibilité signé/non signé
   Génération de code en cours
-  42 of 677 functions ( 6.2%) were compiled, the rest were copied from previous compilation.
-    5 functions were new in current compilation
-    74 functions had inline decision re-evaluated but remain unchanged
+  2 of 677 functions ( 0.3%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    8 functions had inline decision re-evaluated but remain unchanged
   Fin de la génération du code
   neuralnetwork.vcxproj -> C:\Users\theol\Documents\GitHub\NeuralNetworks\Release\neuralnetwork.exe

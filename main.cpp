@@ -225,6 +225,7 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
     for (int age = 0; age < ages; ++age) {
         int correct = 0;
         std::shuffle(data.begin(), data.end(), rng);
+        
         for (const Sample& sample : data) {
             std::string path = sample.path;
             ReadImage(img, path);
@@ -258,7 +259,6 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
                 UpdateBias(TotalHiddenLayer[i]);
             }
             UpdateBias(outputlayer);
-            std::cout << "Annee " << (age + 1) << "/" << ages << " - Notes : " << correct << "/" << data.size() << std::endl;
             std::cout << "output: ";
             for (int i = 0; i < outputlayer.neurals.size() - 1; i++) {
                 std::cout << std::fixed << std::setprecision(4) << outputlayer.neurals[i].value << ", ";
@@ -266,78 +266,12 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
             std::cout << outputlayer.neurals.back().value << std::endl;
             std::cout << "target: ";
             for (int i = 0; i < outputlayer.neurals.size(); i++) {
-                if (img.targets[0] == 1.0 && i == 0) {
-                    std::cout << "axolotl_bucket.png, ";
-                }
-                else if (img.targets[1] == 1.0 && i == 1) {
-                    std::cout << "bamboo.png, ";
-                }
-                else if (img.targets[2] == 1.0 && i == 2) {
-                    std::cout << "bookshelf.png, ";
-                }
-                else if (img.targets[3] == 1.0 && i == 3) {
-                    std::cout << "cactus_side.png, ";
-                }
-                else if (img.targets[4] == 1.0 && i == 4) {
-                    std::cout << "carved_pumpkin.png, ";
-                }
-                else if (img.targets[5] == 1.0 && i == 5) {
-                    std::cout << "coal_ore.png, ";
-                }
-                else if (img.targets[6] == 1.0 && i == 6) {
-                    std::cout << "cobblestone.png, ";
-                }
-                else if (img.targets[7] == 1.0 && i == 7) {
-                    std::cout << "cobweb.png, ";
-                }
-                else if (img.targets[8] == 1.0 && i == 8) {
-                    std::cout << "diamond.png, ";
-                }
-                else if (img.targets[9] == 1.0 && i == 9) {
-                    std::cout << "dirt.png, ";
-                }
-                else if (img.targets[10] == 1.0 && i == 10) {
-                    std::cout << "furnace_front.png, ";
-                }
-                else if (img.targets[11] == 1.0 && i == 11) {
-                    std::cout << "glass.png, ";
-                }
-                else if (img.targets[12] == 1.0 && i == 12) {
-                    std::cout << "gold_ore.png, ";
-                }
-                else if (img.targets[13] == 1.0 && i == 13) {
-                    std::cout << "grass_block_side.png, ";
-                }
-                else if (img.targets[14] == 1.0 && i == 14) {
-                    std::cout << "iron_ingot.png, ";
-                }
-                else if (img.targets[15] == 1.0 && i == 15) {
-                    std::cout << "iron_ore.png, ";
-                }
-                else if (img.targets[16] == 1.0 && i == 16) {
-                    std::cout << "netherrack.png, ";
-                }
-                else if (img.targets[17] == 1.0 && i == 17) {
-                    std::cout << "oak_log.png, ";
-                }
-                else if (img.targets[18] == 1.0 && i == 18) {
-                    std::cout << "tnt_side.png, ";
-                }
-                else if (img.targets[19] == 1.0 && i == 19) {
-                    std::cout << "trident.png, ";
-                }
-                else {
-                    std::cout << std::fixed << std::setprecision(1) << img.targets[i] << ", ";
-                }
+                std::cout << std::fixed << std::setprecision(1) << img.targets[i] << ", ";
             }
-            std::cout  << std::endl << std::endl;
-
-
+            std::cout << std::endl << std::endl;
         }
-        
-
-        
-        
+            std::cout << "Annee " << (age + 1) << "/" << ages << std::endl;
+            std::cout << " Notes : " << correct << "/" << data.size() << std::endl << std::endl;
     }
 }
 
