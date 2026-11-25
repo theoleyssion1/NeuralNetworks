@@ -1,5 +1,7 @@
 #pragma once
 #include <vector>
+#include <string>
+#include "Data.h"
 
 struct Neural {
     double value = 0.0;
@@ -13,11 +15,6 @@ struct Neural {
 
 struct Layer {
     std::vector<Neural> neurals;
-};
-
-struct Image {
-    std::vector<double> targets;
-    Layer input;
 };
 
 struct Sample {

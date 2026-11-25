@@ -139,11 +139,19 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="File.cpp" />
+    <ClCompile Include="init.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="neuralnetwork.cpp" />
+    <ClCompile Include="Process.cpp" />
+    <ClCompile Include="SaveData.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Data.h" />
+    <ClInclude Include="File.h" />
     <ClInclude Include="neural.h" />
+    <ClInclude Include="neuralnetwork.h" />
+    <ClInclude Include="SaveData.h" />
     <ClInclude Include="stb_image.h" />
   </ItemGroup>
   <ItemGroup>

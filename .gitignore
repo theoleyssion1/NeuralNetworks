@@ -8,3 +8,5 @@ x64/
 Debug/
 Release/
 neutralnetwork/
+data/
+SavedData/
