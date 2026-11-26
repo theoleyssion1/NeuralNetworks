@@ -143,7 +143,8 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
         savedata.printResult(age + 1, correct, static_cast<int>(data.size()), best);
         
         std::cout << "Ages : " << age + 1 << "/" << ages << " -  Score : " << correct << "/" << data.size() << std::endl << std::endl;
-    }
+        }
+
     for (int i = 0; i < TotalHiddenLayer.size(); ++i) {
         savedata.printData(TotalHiddenLayer[i]);
     }

@@ -9,8 +9,7 @@ SaveData::SaveData()
         this->file_exist = false;
     }
     else {
-        //this->file_exist = true;
-        this->file_exist = false;
+        this->file_exist = true;
     }
 }
 
@@ -90,20 +89,36 @@ void SaveData::ReceiveData()
     const size_t expectedWeights = static_cast<size_t>(this->_nbr_neuralsOnHidden) * static_cast<size_t>(this->_nbr_hidden);
 
     std::cout << "nbr_image: " << this->_nbr_image << " nbr_neuralsOnHidden : " << this->_nbr_neuralsOnHidden <<  " nbr_hidden : "<< this->_nbr_hidden << " nbr_neuralsOnInput : "<< this->_nbr_neuralsOnInput << std::endl;
-    this->_weights.resize(this->_nbr_hidden);
-    
-    /*for (int i = 0; i < this->_nbr_hidden + 1; i++) {
-        this->_weights[i].resize(this->_nbr_neuralsOnHidden);
-        for (int j = 0; j < this->_weights[i].size(); j++) {
-
-            file >> line;
-            this->_weights[i][j] = std::stod(line);
-            std::cout << j << std::endl;
+    int totallayer = this->_nbr_hidden + 1;
+    this->_layer.resize(totallayer);
+    for (int i = 0; i < totallayer; i++) {
+        if (i == totallayer - 1) {
+            this->_layer[i].neurals.resize(this->_nbr_image);
         }
-        file >> line;
-        this->_bias.push_back(std::stod(line));
-    }*/
-    std::cout << this->_bias.back();
+        else {
+            this->_layer[i].neurals.resize(this->_nbr_neuralsOnHidden);
+        }
+
+        for (int j = 0; j < this->_layer[i].neurals.size(); j++) {
+            if (i == 0) {
+                this->_layer[i].neurals[j].weights.resize(this->_nbr_neuralsOnInput * this->_nbr_neuralsOnHidden);
+            }
+            else if (i <= this->_nbr_hidden - 1) {
+                this->_layer[i].neurals[j].weights.resize(this->_nbr_neuralsOnHidden * this->_nbr_neuralsOnHidden);
+            }
+            else {
+                this->_layer[i].neurals[j].weights.resize(this->_nbr_neuralsOnHidden * this->_nbr_image);
+            }
+            for (int k = 0; k < this->_layer[i].neurals[j].weights.size(); k++) {
+                
+                file >> line;
+                this->_layer[i].neurals[j].weights[k] = std::stod(line);
+            }
+            file >> line;
+            this->_layer[i].neurals[j].bias = std::stod(line);
+
+        }
+    }
 }
 
 
@@ -117,12 +132,22 @@ void SaveData::printParams(int nbr_image, int nbr_neuralsOnHidden, int nbr_hidde
 
 void SaveData::printData(Layer& layer)
 {
+    
+    if (this->savefile.is_open()) {
+        auto now = std::chrono::system_clock::now();
+        auto local_time = std::chrono::current_zone()->to_local(now);
+
+        auto second = std::chrono::floor<std::chrono::seconds>(local_time);
+        std::string time = std::format("{:%d-%m-%Y_%H-%M-%S}", second);
+
+        this->savefile.open("./SavedData/SaveData-" + time + ".txt");
+        if (!this->savefile.is_open())
+            std::cerr << "SaveFile can't be create. " << std::endl;
+    }
     for (int i = 0; i < layer.neurals.size(); i++) {
         for (int j = 0; j < layer.neurals[i].weights.size(); j++) {
             this->savefile << layer.neurals[i].weights[j] << std::endl;
         }
-    }
-    for (int i = 0; i < layer.neurals.size(); i++) {
         this->savefile << layer.neurals[i].bias << std::endl;
     }
 }

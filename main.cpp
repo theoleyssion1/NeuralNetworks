@@ -4,8 +4,7 @@
 #include "neuralnetwork.h"
 #include "SaveData.h"
 
-static int ages = 1000;
-
+static int ages = 100;
 
 int main()
 {
@@ -23,15 +22,12 @@ int main()
         }
         else {
             savedata.ReceiveData();
-            return 0;
-            //ApplyInitAll(img, outputlayer, data, TotalHiddenLayer, savedata);
+            ApplyInitAll(img, outputlayer, data, TotalHiddenLayer, savedata);
         }
         Simulation(img, outputlayer, TotalHiddenLayer, data, ages, savedata);
     }
     catch (std::exception &e){
         std::cerr << e.what() << std::endl;
     }
-
-    
     return 0;
 }

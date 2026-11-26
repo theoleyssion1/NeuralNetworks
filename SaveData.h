@@ -23,8 +23,7 @@ public:
 	int _nbr_neuralsOnHidden;
 	int _nbr_hidden;
 	int _nbr_neuralsOnInput;
-	std::vector<std::vector<double>> _weights;
-	std::vector<double> _bias;
+	std::vector<Layer> _layer;
 
 private:
 	std::ofstream savefile;

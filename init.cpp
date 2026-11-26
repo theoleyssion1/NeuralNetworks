@@ -9,7 +9,7 @@
 static int nbr_image;
 
 static int nbrHiddenLayer = 1;
-static int nbrNeuralOnhiddenLayer = 50;
+static int nbrNeuralOnhiddenLayer = 5;
 
 
 void initLayer(Layer& input, Layer& output, std::vector<Layer>& total)
@@ -101,10 +101,38 @@ void InitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std::vec
     initLayer(img.input, outputlayer, TotalHiddenLayer);
 }
 
-void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std::vector<Layer>& TotalHiddenLayer, SaveData savedata)
+void addValue(Layer& outputlayer, std::vector<Layer>& TotalHiddenLayer, SaveData& savedata)
+{
+    if (savedata._layer.empty()) {
+        return;
+    }
+
+    for (int i = 0; i < savedata._layer.size() - 1; i++) {
+        for (int j = 0; j < TotalHiddenLayer[i].neurals.size(); j++) {
+            TotalHiddenLayer[i].neurals[j].weights = std::move(savedata._layer[i].neurals[j].weights);
+            TotalHiddenLayer[i].neurals[j].bias = std::move(savedata._layer[i].neurals[j].bias);
+        }
+    }
+    
+    for (int i = 0; i < outputlayer.neurals.size(); i++) {
+        if (i >= savedata._layer.back().neurals.size())
+            break;
+        outputlayer.neurals[i].weights = std::move(savedata._layer.back().neurals[i].weights);
+        outputlayer.neurals[i].bias = std::move(savedata._layer.back().neurals[i].bias);
+    }
+
+    std::cout << TotalHiddenLayer[0].neurals[0].weights[0] << std::endl;
+    std::cout << TotalHiddenLayer[0].neurals[0].weights[1] << std::endl;
+    std::cout << TotalHiddenLayer[0].neurals[0].weights[2] << std::endl;
+    std::cout << outputlayer.neurals[0].weights[0] << std::endl;
+}
+
+void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std::vector<Layer>& TotalHiddenLayer, SaveData& savedata)
 {
     nbr_image = savedata._nbr_image;
     png_Size = savedata._nbr_neuralsOnInput;
+    nbrNeuralOnhiddenLayer = savedata._nbr_neuralsOnHidden;
+    nbrHiddenLayer = savedata._nbr_hidden;
 
     std::vector<std::string> paths;
     initPaths(paths);
@@ -120,7 +148,6 @@ void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std
         data[i].path = paths[i];
     }
 
-
     img.input.neurals.resize(png_Size);
     outputlayer.neurals.resize(nbr_image);
 
@@ -128,6 +155,13 @@ void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std
     for (int i = 0; i < nbr_image; i++) {
         img.targets[i] = 0.0;
     }
-
+    
     initLayer(img.input, outputlayer, TotalHiddenLayer);
+    
+    std::cout << paths[0] << std::endl;
+    std::cout << paths[1] << std::endl;
+    std::cout << paths[2] << std::endl;
+    addValue(outputlayer, TotalHiddenLayer, savedata);
+
+    std::cout << "File Loaded" << std::endl;
 }
