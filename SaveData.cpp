@@ -44,25 +44,34 @@ void SaveData::createFile()
 
 void SaveData::ReceiveData()
 {
-    std::string prefix = "SaveData-";
+    this->resultfile.close();
+    auto now = std::chrono::system_clock::now();
+    auto local_time = std::chrono::current_zone()->to_local(now);
+
+    auto second = std::chrono::floor<std::chrono::seconds>(local_time);
+    std::string time = std::format("{:%d-%m-%Y_%H-%M-%S}", second);
+
+    this->resultfile.open("./SavedData/ResultData-" + time + ".txt");
+    if (!this->resultfile.is_open())
+        std::cerr << "ResultFile can't be create. " << std::endl;
+
+
+    const std::string prefix = "SaveData-";
     bool has_latest = false;
     std::filesystem::file_time_type latest_time;
     std::filesystem::path latest_path;
-    for (const auto& entry : std::filesystem::directory_iterator("./SavedData/")) {
-        if (!entry.is_regular_file()) {
-            continue;
-        }
 
-        const std::string filename = entry.path().filename().string();
-        if (!prefix.empty() && filename.rfind(prefix, 0) != 0) {
-            continue;
-        }
+    std::error_code dir_ec;
+    for (auto& entry : std::filesystem::directory_iterator("./SavedData/", dir_ec)) {
+        if (dir_ec) break;
+        if (!entry.is_regular_file()) continue;
 
-        std::error_code ec;
-        const auto current_time = entry.last_write_time(ec);
-        if (ec) {
-            continue;
-        }
+        std::string filename = entry.path().filename().string();
+        if (!prefix.empty() && filename.rfind(prefix, 0) != 0) continue;
+
+        std::error_code time_ec;
+        auto current_time = entry.last_write_time(time_ec);
+        if (time_ec) continue;
 
         if (!has_latest || current_time > latest_time) {
             has_latest = true;
@@ -71,52 +80,50 @@ void SaveData::ReceiveData()
         }
     }
 
+    std::ifstream file(latest_path);
+
     std::string line;
-    std::ifstream file(latest_path.string());
-
-    file >> line;
-    file >> line;
+    file >> line >> line;
     this->_nbr_image = std::stoi(line);
-    file >> line;
-    file >> line;
+    file >> line >> line;
     this->_nbr_neuralsOnHidden = std::stoi(line);
-    file >> line;
-    file >> line;
+    file >> line >> line;
     this->_nbr_hidden = std::stoi(line);
-    file >> line;
-    file >> line;
+    file >> line >> line;
     this->_nbr_neuralsOnInput = std::stoi(line);
-    const size_t expectedWeights = static_cast<size_t>(this->_nbr_neuralsOnHidden) * static_cast<size_t>(this->_nbr_hidden);
 
-    std::cout << "nbr_image: " << this->_nbr_image << " nbr_neuralsOnHidden : " << this->_nbr_neuralsOnHidden <<  " nbr_hidden : "<< this->_nbr_hidden << " nbr_neuralsOnInput : "<< this->_nbr_neuralsOnInput << std::endl;
     int totallayer = this->_nbr_hidden + 1;
-    this->_layer.resize(totallayer);
-    for (int i = 0; i < totallayer; i++) {
-        if (i == totallayer - 1) {
-            this->_layer[i].neurals.resize(this->_nbr_image);
+    this->_layer.resize(static_cast<size_t>(totallayer));
+
+    for (int i = 0; i < totallayer; ++i) {
+        int neuralsCount = 0;
+        int weightsPerNeural = 0;
+
+        if (i < this->_nbr_hidden) {
+            neuralsCount = this->_nbr_neuralsOnHidden;
+            weightsPerNeural = (i < this->_nbr_hidden - 1) ? this->_nbr_neuralsOnHidden : this->_nbr_image;
         }
         else {
-            this->_layer[i].neurals.resize(this->_nbr_neuralsOnHidden);
+            neuralsCount = this->_nbr_image;
+            weightsPerNeural = 0;
         }
 
-        for (int j = 0; j < this->_layer[i].neurals.size(); j++) {
-            if (i == 0) {
-                this->_layer[i].neurals[j].weights.resize(this->_nbr_neuralsOnInput * this->_nbr_neuralsOnHidden);
-            }
-            else if (i <= this->_nbr_hidden - 1) {
-                this->_layer[i].neurals[j].weights.resize(this->_nbr_neuralsOnHidden * this->_nbr_neuralsOnHidden);
-            }
-            else {
-                this->_layer[i].neurals[j].weights.resize(this->_nbr_neuralsOnHidden * this->_nbr_image);
-            }
-            for (int k = 0; k < this->_layer[i].neurals[j].weights.size(); k++) {
-                
-                file >> line;
+        this->_layer[i].neurals.resize(neuralsCount);
+
+        for (int j = 0; j < neuralsCount; ++j) {
+            this->_layer[i].neurals[j].weights.resize(weightsPerNeural);
+            for (int k = 0; k < weightsPerNeural; ++k) {
+                if (!(file >> line)) {
+                    std::cerr << "error weights " << i << " neurals " << j << std::endl;
+                    return;
+                }
                 this->_layer[i].neurals[j].weights[k] = std::stod(line);
             }
-            file >> line;
+            if (!(file >> line)) {
+                std::cerr << "error bias " << i << " neurals " << j << std::endl;
+                return;
+            }
             this->_layer[i].neurals[j].bias = std::stod(line);
-
         }
     }
 }
@@ -133,16 +140,12 @@ void SaveData::printParams(int nbr_image, int nbr_neuralsOnHidden, int nbr_hidde
 void SaveData::printData(Layer& layer)
 {
     
-    if (this->savefile.is_open()) {
-        auto now = std::chrono::system_clock::now();
-        auto local_time = std::chrono::current_zone()->to_local(now);
-
-        auto second = std::chrono::floor<std::chrono::seconds>(local_time);
-        std::string time = std::format("{:%d-%m-%Y_%H-%M-%S}", second);
-
-        this->savefile.open("./SavedData/SaveData-" + time + ".txt");
-        if (!this->savefile.is_open())
-            std::cerr << "SaveFile can't be create. " << std::endl;
+    if (!this->savefile.is_open() || this->file_exist) {
+        this->file_exist = false;
+        this->savefile.close();
+        
+        this->createFile();
+        this->printParams(this->_nbr_image, this->_nbr_neuralsOnHidden, this->_nbr_hidden, this->_nbr_neuralsOnInput);
     }
     for (int i = 0; i < layer.neurals.size(); i++) {
         for (int j = 0; j < layer.neurals[i].weights.size(); j++) {

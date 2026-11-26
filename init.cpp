@@ -9,7 +9,7 @@
 static int nbr_image;
 
 static int nbrHiddenLayer = 1;
-static int nbrNeuralOnhiddenLayer = 5;
+static int nbrNeuralOnhiddenLayer = 50;
 
 
 void initLayer(Layer& input, Layer& output, std::vector<Layer>& total)
@@ -107,24 +107,26 @@ void addValue(Layer& outputlayer, std::vector<Layer>& TotalHiddenLayer, SaveData
         return;
     }
 
-    for (int i = 0; i < savedata._layer.size() - 1; i++) {
-        for (int j = 0; j < TotalHiddenLayer[i].neurals.size(); j++) {
+    const size_t savedHiddenCount = savedata._layer.size() - 1;
+    const size_t hiddenLimit = std::min(savedHiddenCount, TotalHiddenLayer.size());
+
+    for (size_t i = 0; i < hiddenLimit; ++i) {
+        const size_t neuralLimit = std::min(
+            TotalHiddenLayer[i].neurals.size(),
+            savedata._layer[i].neurals.size()
+        );
+        for (size_t j = 0; j < neuralLimit; ++j) {
             TotalHiddenLayer[i].neurals[j].weights = std::move(savedata._layer[i].neurals[j].weights);
             TotalHiddenLayer[i].neurals[j].bias = std::move(savedata._layer[i].neurals[j].bias);
         }
     }
-    
-    for (int i = 0; i < outputlayer.neurals.size(); i++) {
-        if (i >= savedata._layer.back().neurals.size())
-            break;
-        outputlayer.neurals[i].weights = std::move(savedata._layer.back().neurals[i].weights);
-        outputlayer.neurals[i].bias = std::move(savedata._layer.back().neurals[i].bias);
-    }
 
-    std::cout << TotalHiddenLayer[0].neurals[0].weights[0] << std::endl;
-    std::cout << TotalHiddenLayer[0].neurals[0].weights[1] << std::endl;
-    std::cout << TotalHiddenLayer[0].neurals[0].weights[2] << std::endl;
-    std::cout << outputlayer.neurals[0].weights[0] << std::endl;
+    const auto& lastSavedLayer = savedata._layer.back();
+    const size_t outputLimit = std::min(outputlayer.neurals.size(), lastSavedLayer.neurals.size());
+    for (size_t i = 0; i < outputLimit; ++i) {
+        outputlayer.neurals[i].weights = std::move(lastSavedLayer.neurals[i].weights);
+        outputlayer.neurals[i].bias = std::move(lastSavedLayer.neurals[i].bias);
+    }
 }
 
 void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std::vector<Layer>& TotalHiddenLayer, SaveData& savedata)
@@ -157,10 +159,6 @@ void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std
     }
     
     initLayer(img.input, outputlayer, TotalHiddenLayer);
-    
-    std::cout << paths[0] << std::endl;
-    std::cout << paths[1] << std::endl;
-    std::cout << paths[2] << std::endl;
     addValue(outputlayer, TotalHiddenLayer, savedata);
 
     std::cout << "File Loaded" << std::endl;

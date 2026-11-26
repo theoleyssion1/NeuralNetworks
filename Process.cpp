@@ -140,7 +140,7 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
         if (best < correct) {
             best = correct;
         }
-        savedata.printResult(age + 1, correct, static_cast<int>(data.size()), best);
+        savedata.printResult(age + 1, correct, data.size(), best);
         
         std::cout << "Ages : " << age + 1 << "/" << ages << " -  Score : " << correct << "/" << data.size() << std::endl << std::endl;
         }
