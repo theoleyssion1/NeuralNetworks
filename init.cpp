@@ -79,7 +79,7 @@ void InitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std::vec
     initPaths(paths);
     data.resize(nbr_image);
 
-    for (size_t i = 0; i < data.size(); i++)
+    for (int i = 0; i < data.size(); i++)
     {
         if (paths[i].empty()) {
             std::cerr << "Error: paths[" << i <<"] doesn't exist" << std::endl;
@@ -140,7 +140,7 @@ void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std
     initPaths(paths);
     data.resize(nbr_image);
 
-    for (size_t i = 0; i < data.size(); i++)
+    for (int i = 0; i < data.size(); i++)
     {
         if (paths[i].empty()) {
             std::cerr << "Error: paths[" << i << "] doesn't exist" << std::endl;

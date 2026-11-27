@@ -4,7 +4,7 @@
 #include "neuralnetwork.h"
 #include "SaveData.h"
 
-static int ages = 10;
+static int ages = 100;
 
 int main()
 {
@@ -19,7 +19,7 @@ int main()
             InitAll(img, outputlayer, data, TotalHiddenLayer);
             savedata.createFile();
             savedata.AddAge(ages);
-            savedata.printParams(data.size(), TotalHiddenLayer.at(0).neurals.size(), TotalHiddenLayer.size(), img.input.neurals.size());
+            savedata.printParams(static_cast<int>(data.size()), static_cast<int>(TotalHiddenLayer.at(0).neurals.size()), static_cast<int>(TotalHiddenLayer.size()), static_cast<int>(img.input.neurals.size()));
         }
         else {
             savedata.ReceiveData();
