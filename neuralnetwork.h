@@ -15,7 +15,7 @@ void UpdateBias(Layer& layer);
 void InitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std::vector<Layer>& TotalHiddenLayer);
 void ApplyInitAll(Image& img, Layer& outputlayer, std::vector<Sample>& data, std::vector<Layer>& TotalHiddenLayer, SaveData& savedata);
 
-void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenLayer, std::vector<Sample>& data, int ages, SaveData& savedata);
+void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenLayer, std::vector<Sample>& data, SaveData& savedata);
 
 
 

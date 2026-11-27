@@ -44,19 +44,8 @@ void SaveData::createFile()
 
 void SaveData::ReceiveData()
 {
-    this->resultfile.close();
-    auto now = std::chrono::system_clock::now();
-    auto local_time = std::chrono::current_zone()->to_local(now);
-
-    auto second = std::chrono::floor<std::chrono::seconds>(local_time);
-    std::string time = std::format("{:%d-%m-%Y_%H-%M-%S}", second);
-
-    this->resultfile.open("./SavedData/ResultData-" + time + ".txt");
-    if (!this->resultfile.is_open())
-        std::cerr << "ResultFile can't be create. " << std::endl;
-
-
     const std::string prefix = "SaveData-";
+    const std::string prefix2 = "ResultData-";
     bool has_latest = false;
     std::filesystem::file_time_type latest_time;
     std::filesystem::path latest_path;
@@ -79,10 +68,36 @@ void SaveData::ReceiveData()
             latest_path = entry.path();
         }
     }
-
     std::ifstream file(latest_path);
 
+    has_latest = false;
+    std::filesystem::file_time_type latest_time2;
+    std::filesystem::path latest_path2;
+    for (auto& entry : std::filesystem::directory_iterator("./SavedData/", dir_ec)) {
+        if (dir_ec) break;
+        if (!entry.is_regular_file()) continue;
+
+        std::string filename = entry.path().filename().string();
+        if (!prefix2.empty() && filename.rfind(prefix2, 0) != 0) continue;
+
+        std::error_code time_ec;
+        auto current_time = entry.last_write_time(time_ec);
+        if (time_ec) continue;
+
+        if (!has_latest || current_time > latest_time2) {
+            has_latest = true;
+            latest_time2 = current_time;
+            latest_path2 = entry.path();
+        }
+    }
+    std::ifstream file2(latest_path2);
+    
     std::string line;
+
+    file2 >> line >> line;
+    this->actualAges = std::stoi(line);
+    this->TotalAges = std::stoi(line);
+
     file >> line >> line;
     this->_nbr_image = std::stoi(line);
     file >> line >> line;
@@ -135,6 +150,7 @@ void SaveData::printParams(int nbr_image, int nbr_neuralsOnHidden, int nbr_hidde
     this->savefile << "nbr_neuralsOnHidden " << nbr_neuralsOnHidden << std::endl;
     this->savefile << "nbr_hidden " << nbr_hidden << std::endl;
     this->savefile << "nbr_neuralsOnInput " << nbr_neuralsOnInput << std::endl;
+    this->resultfile << "age " << this->TotalAges << std::endl;
 }
 
 void SaveData::printData(Layer& layer)
@@ -143,7 +159,7 @@ void SaveData::printData(Layer& layer)
     if (!this->savefile.is_open() || this->file_exist) {
         this->file_exist = false;
         this->savefile.close();
-        
+        this->resultfile.close();
         this->createFile();
         this->printParams(this->_nbr_image, this->_nbr_neuralsOnHidden, this->_nbr_hidden, this->_nbr_neuralsOnInput);
     }
@@ -157,5 +173,18 @@ void SaveData::printData(Layer& layer)
 
 void SaveData::printResult(int age, int correct, int total, int best)
 {
-    this->resultfile << "Actual Age : " << age << " - Actual Score :" << correct << "/" << total << std::endl << " Actual Best Score: " << best << "/" << total << std::endl << std::endl;
+    if (this->file_exist) {
+        this->file_exist = false;
+        this->savefile.close();
+        this->resultfile.close();
+        this->createFile();
+        this->printParams(this->_nbr_image, this->_nbr_neuralsOnHidden, this->_nbr_hidden, this->_nbr_neuralsOnInput);
+    }
+    double pourcent = (static_cast<double>(correct) / static_cast<double>(total)) * 100.0;
+    this->resultfile << "Actual Age : " << age << " -     Actual Score :" << correct << "/" << total << std::endl << " Actual Best Score: " << best << "/" << total 
+        << "  -    Pourcentage : " << std::fixed << std::setprecision(2) << pourcent << "/100%" << std::endl << std::endl;
+}
+
+void SaveData::AddAge(int ages) {
+    this->TotalAges += ages;
 }

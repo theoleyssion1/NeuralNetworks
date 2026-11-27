@@ -89,7 +89,7 @@ void processPropagateGradWI(Layer& output, std::vector<Layer>& hidden, std::vect
     }
 }
 
-void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenLayer, std::vector<Sample>& data, int ages, SaveData& savedata)
+void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenLayer, std::vector<Sample>& data, SaveData& savedata)
 {
     if (data.empty()) {
         return;
@@ -99,7 +99,7 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
     std::mt19937 rng(rd());
 
     int best = 0;
-    for (int age = 0; age < ages; ++age) {
+    for (int age = savedata.actualAges; age < savedata.TotalAges; ++age) {
         int correct = 0;
         std::shuffle(data.begin(), data.end(), rng);
 
@@ -141,8 +141,9 @@ void Simulation(Image& img, Layer& outputlayer, std::vector<Layer>& TotalHiddenL
             best = correct;
         }
         savedata.printResult(age + 1, correct, data.size(), best);
-        
-        std::cout << "Ages : " << age + 1 << "/" << ages << " -  Score : " << correct << "/" << data.size() << std::endl << std::endl;
+        double pourcent = (static_cast<double>(correct) / static_cast<double>(data.size())) * 100.0;
+        std::cout << "Ages : " << age + 1 << "/" << savedata.TotalAges << " -     Score : " << correct << "/" << data.size() << std::endl 
+            << " Actual Best Score: " << best << "/" << data.size() << " -  Pourcentage : " << std::fixed << std::setprecision(2) << pourcent << "/100%" << std::endl << std::endl;
         }
 
     for (int i = 0; i < TotalHiddenLayer.size(); ++i) {
