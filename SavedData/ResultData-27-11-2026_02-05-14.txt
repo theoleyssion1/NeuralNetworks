@@ -1,0 +1,331 @@
+age 1500
+Actual Age : 1391 -     Actual Score :153/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1392 -     Actual Score :150/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.50/100%
+
+Actual Age : 1393 -     Actual Score :148/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.33/100%
+
+Actual Age : 1394 -     Actual Score :147/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.25/100%
+
+Actual Age : 1395 -     Actual Score :149/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.42/100%
+
+Actual Age : 1396 -     Actual Score :153/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1397 -     Actual Score :151/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.58/100%
+
+Actual Age : 1398 -     Actual Score :151/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.58/100%
+
+Actual Age : 1399 -     Actual Score :153/1200
+ Actual Best Score: 153/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1400 -     Actual Score :156/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1401 -     Actual Score :152/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.67/100%
+
+Actual Age : 1402 -     Actual Score :148/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.33/100%
+
+Actual Age : 1403 -     Actual Score :152/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.67/100%
+
+Actual Age : 1404 -     Actual Score :153/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1405 -     Actual Score :150/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.50/100%
+
+Actual Age : 1406 -     Actual Score :154/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1407 -     Actual Score :152/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.67/100%
+
+Actual Age : 1408 -     Actual Score :153/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1409 -     Actual Score :155/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1410 -     Actual Score :149/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.42/100%
+
+Actual Age : 1411 -     Actual Score :154/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1412 -     Actual Score :149/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.42/100%
+
+Actual Age : 1413 -     Actual Score :152/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.67/100%
+
+Actual Age : 1414 -     Actual Score :152/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.67/100%
+
+Actual Age : 1415 -     Actual Score :153/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1416 -     Actual Score :151/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.58/100%
+
+Actual Age : 1417 -     Actual Score :154/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1418 -     Actual Score :154/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1419 -     Actual Score :154/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1420 -     Actual Score :156/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1421 -     Actual Score :156/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1422 -     Actual Score :155/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1423 -     Actual Score :154/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1424 -     Actual Score :154/1200
+ Actual Best Score: 156/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1425 -     Actual Score :157/1200
+ Actual Best Score: 157/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1426 -     Actual Score :156/1200
+ Actual Best Score: 157/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1427 -     Actual Score :153/1200
+ Actual Best Score: 157/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1428 -     Actual Score :153/1200
+ Actual Best Score: 157/1200  -    Pourcentage : 12.75/100%
+
+Actual Age : 1429 -     Actual Score :155/1200
+ Actual Best Score: 157/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1430 -     Actual Score :154/1200
+ Actual Best Score: 157/1200  -    Pourcentage : 12.83/100%
+
+Actual Age : 1431 -     Actual Score :158/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1432 -     Actual Score :155/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1433 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1434 -     Actual Score :156/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1435 -     Actual Score :155/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1436 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1437 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1438 -     Actual Score :155/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1439 -     Actual Score :156/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1440 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1441 -     Actual Score :156/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1442 -     Actual Score :156/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1443 -     Actual Score :155/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1444 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1445 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1446 -     Actual Score :158/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1447 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1448 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1449 -     Actual Score :157/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1450 -     Actual Score :158/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1451 -     Actual Score :158/1200
+ Actual Best Score: 158/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1452 -     Actual Score :159/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1453 -     Actual Score :157/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1454 -     Actual Score :155/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1455 -     Actual Score :157/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1456 -     Actual Score :156/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1457 -     Actual Score :158/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1458 -     Actual Score :158/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1459 -     Actual Score :155/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 12.92/100%
+
+Actual Age : 1460 -     Actual Score :158/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1461 -     Actual Score :156/1200
+ Actual Best Score: 159/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1462 -     Actual Score :160/1200
+ Actual Best Score: 160/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1463 -     Actual Score :158/1200
+ Actual Best Score: 160/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1464 -     Actual Score :161/1200
+ Actual Best Score: 161/1200  -    Pourcentage : 13.42/100%
+
+Actual Age : 1465 -     Actual Score :158/1200
+ Actual Best Score: 161/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1466 -     Actual Score :160/1200
+ Actual Best Score: 161/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1467 -     Actual Score :160/1200
+ Actual Best Score: 161/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1468 -     Actual Score :157/1200
+ Actual Best Score: 161/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1469 -     Actual Score :159/1200
+ Actual Best Score: 161/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1470 -     Actual Score :161/1200
+ Actual Best Score: 161/1200  -    Pourcentage : 13.42/100%
+
+Actual Age : 1471 -     Actual Score :162/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.50/100%
+
+Actual Age : 1472 -     Actual Score :160/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1473 -     Actual Score :159/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1474 -     Actual Score :159/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1475 -     Actual Score :157/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1476 -     Actual Score :156/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1477 -     Actual Score :159/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1478 -     Actual Score :160/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1479 -     Actual Score :160/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1480 -     Actual Score :160/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1481 -     Actual Score :161/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.42/100%
+
+Actual Age : 1482 -     Actual Score :158/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1483 -     Actual Score :156/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.00/100%
+
+Actual Age : 1484 -     Actual Score :158/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1485 -     Actual Score :159/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1486 -     Actual Score :158/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1487 -     Actual Score :159/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1488 -     Actual Score :161/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.42/100%
+
+Actual Age : 1489 -     Actual Score :159/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1490 -     Actual Score :159/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1491 -     Actual Score :161/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.42/100%
+
+Actual Age : 1492 -     Actual Score :158/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.17/100%
+
+Actual Age : 1493 -     Actual Score :160/1200
+ Actual Best Score: 162/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1494 -     Actual Score :163/1200
+ Actual Best Score: 163/1200  -    Pourcentage : 13.58/100%
+
+Actual Age : 1495 -     Actual Score :161/1200
+ Actual Best Score: 163/1200  -    Pourcentage : 13.42/100%
+
+Actual Age : 1496 -     Actual Score :159/1200
+ Actual Best Score: 163/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1497 -     Actual Score :157/1200
+ Actual Best Score: 163/1200  -    Pourcentage : 13.08/100%
+
+Actual Age : 1498 -     Actual Score :159/1200
+ Actual Best Score: 163/1200  -    Pourcentage : 13.25/100%
+
+Actual Age : 1499 -     Actual Score :160/1200
+ Actual Best Score: 163/1200  -    Pourcentage : 13.33/100%
+
+Actual Age : 1500 -     Actual Score :161/1200
+ Actual Best Score: 163/1200  -    Pourcentage : 13.42/100%
+
