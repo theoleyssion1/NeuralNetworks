@@ -4,7 +4,6 @@ build/
 .git/
 x64/
 *.bin
-*.txt
 Debug/
 Release/
 neutralnetwork/

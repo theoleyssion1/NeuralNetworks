@@ -1,0 +1,151 @@
+age 250
+Actual Age : 201 -     Actual Score :10/1200
+ Actual Best Score: 10/1200  -    Pourcentage : 0.83/100%
+
+Actual Age : 202 -     Actual Score :11/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 203 -     Actual Score :9/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.75/100%
+
+Actual Age : 204 -     Actual Score :10/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.83/100%
+
+Actual Age : 205 -     Actual Score :10/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.83/100%
+
+Actual Age : 206 -     Actual Score :11/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 207 -     Actual Score :11/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 208 -     Actual Score :9/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.75/100%
+
+Actual Age : 209 -     Actual Score :11/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 210 -     Actual Score :10/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.83/100%
+
+Actual Age : 211 -     Actual Score :10/1200
+ Actual Best Score: 11/1200  -    Pourcentage : 0.83/100%
+
+Actual Age : 212 -     Actual Score :12/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 213 -     Actual Score :11/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 214 -     Actual Score :12/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 215 -     Actual Score :12/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 216 -     Actual Score :11/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 217 -     Actual Score :11/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 218 -     Actual Score :11/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 219 -     Actual Score :12/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 220 -     Actual Score :11/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 0.92/100%
+
+Actual Age : 221 -     Actual Score :12/1200
+ Actual Best Score: 12/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 222 -     Actual Score :13/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 223 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 224 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 225 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 226 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 227 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 228 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 229 -     Actual Score :13/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 230 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 231 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 232 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 233 -     Actual Score :13/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 234 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 235 -     Actual Score :12/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 236 -     Actual Score :13/1200
+ Actual Best Score: 13/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 237 -     Actual Score :14/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.17/100%
+
+Actual Age : 238 -     Actual Score :13/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 239 -     Actual Score :12/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 240 -     Actual Score :13/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 241 -     Actual Score :12/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 242 -     Actual Score :13/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 243 -     Actual Score :14/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.17/100%
+
+Actual Age : 244 -     Actual Score :12/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 245 -     Actual Score :13/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 246 -     Actual Score :13/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.08/100%
+
+Actual Age : 247 -     Actual Score :14/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.17/100%
+
+Actual Age : 248 -     Actual Score :14/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.17/100%
+
+Actual Age : 249 -     Actual Score :12/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.00/100%
+
+Actual Age : 250 -     Actual Score :13/1200
+ Actual Best Score: 14/1200  -    Pourcentage : 1.08/100%
+

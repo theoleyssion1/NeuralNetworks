@@ -1,0 +1,31 @@
+age 270
+Actual Age : 261 -     Actual Score :16/1200
+ Actual Best Score: 16/1200  -    Pourcentage : 1.33/100%
+
+Actual Age : 262 -     Actual Score :19/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.58/100%
+
+Actual Age : 263 -     Actual Score :19/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.58/100%
+
+Actual Age : 264 -     Actual Score :18/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.50/100%
+
+Actual Age : 265 -     Actual Score :19/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.58/100%
+
+Actual Age : 266 -     Actual Score :18/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.50/100%
+
+Actual Age : 267 -     Actual Score :19/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.58/100%
+
+Actual Age : 268 -     Actual Score :17/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.42/100%
+
+Actual Age : 269 -     Actual Score :19/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.58/100%
+
+Actual Age : 270 -     Actual Score :19/1200
+ Actual Best Score: 19/1200  -    Pourcentage : 1.58/100%
+
