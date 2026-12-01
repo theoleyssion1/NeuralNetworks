@@ -4,7 +4,7 @@
 #include "neuralnetwork.h"
 #include "SaveData.h"
 
-static int ages = 100;
+static int ages = 10000;
 
 int main()
 {
